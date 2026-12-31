@@ -6,14 +6,30 @@ const categorias = [
   "Abarrotes y Minisúper",
   "Albañilería, Herrería y Carpintería",
   "Automotriz y Transporte",
+  "Barberías y Estéticas",
+  "Cafeterías y Frapperías",
+  "Carnicerías, Pollerías y Verdulerías",
+  "Celulares, Electrónica y Cómputo",
   "Climas y Línea Blanca",
   "Comida y Antojitos",
+  "Dentistas y Salud Dental",
+  "Educación, Clases y Regularización",
   "Electricistas y Plomeros",
-  "Eventos y Servicios Profesionales",
+  "Eventos, Fiestas y Banquetes",
+  "Ferreterías y Materiales",
+  "Gimnasios y Deporte",
+  "Jardinería y Fumigación",
+  "Lavanderías y Limpieza",
+  "Mascotas y Veterinaria",
+  "Nutriólogos y Bienestar",
+  "Papelerías, Copias y Regalos",
   "Postres y Panadería",
   "Ropa, Calzado y Novedades",
-  "Salud y Belleza"
+  "Salud y Belleza",
+  "Servicios Profesionales y Trámites",
+  "Snacks y Bebidas"
 ];
+
 
 let negocios = [];
 let catActiva = "Todas";
