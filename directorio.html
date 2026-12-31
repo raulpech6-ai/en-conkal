@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>En Conkal | Comercios, Oficios y Servicios Locales</title>
+    <meta name="description" content="Encuentra comercios, emprendedores, comida y oficios de confianza en Conkal, Yucatán. Contáctalos directo por WhatsApp.">
+  <meta property="og:title" content="En Conkal | Comercios, Oficios y Servicios Locales">
+  <meta property="og:description" content="Descubre negocios y técnicos de confianza cerca de ti en Conkal, consulta reseñas y contáctalos directo por WhatsApp.">
+  <meta property="og:image" content="https://github.io">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="icon" type="image/png" href="logo.png">
+
+</head>
+<body>
+
+  <nav>
+    <div class="brand">
+    
+    </div>
+    <div class="nav-actions">
+      <button type="button" class="btn-outline" onclick="toggleAdminLogin()">⚙️ Admin</button>
+      <button type="button" class="btn-primary" onclick="abrirModalRegistro()">+ Registrar Negocio</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-split">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Logo En Conkal" class="hero-logo-img">
+      </div>
+  
+    <h1>Comercios, Oficios y Servicios en Conkal</h1>
+    <p>Descubre emprendedores y técnicos de confianza cerca de ti, consulta reseñas y contáctalos directo por WhatsApp.</p>
+  </section>
+
+  <main class="container">
+        <div class="search-box">
+      <input type="text" id="buscador" placeholder="🔍 Busca electricista, plomero, pasteles, comida, climas..." oninput="filtrar()">
+      <span class="search-tag">Conkal</span>
+    </div>
+
+    <!-- FILTROS RÁPIDOS (YA AFUERA DE SEARCH-BOX) -->
+    <div class="quick-filters" id="barFiltrosRapidos">
+      <button type="button" class="qf-btn active" onclick="setFiltroExtra('Todos', this)">✨ Todos</button>
+      <button type="button" class="qf-btn" onclick="setFiltroExtra('🛵 Servicio a domicilio', this)">🛵 A domicilio</button>
+      <button type="button" class="qf-btn" onclick="setFiltroExtra('🚨 Atención urgencias', this)">🚨 Urgencias</button>
+      <button type="button" class="qf-btn" onclick="setFiltroExtra('💳 Acepta transferencia', this)">💳 Transferencia</button>
+    </div>
+
+
+    <!-- SLIDER ALEATORIO DESTACADO -->
+    <section class="slider-wrapper" id="sliderDestacado">
+      <div class="slider-top">
+        <span>✨ Negocio Destacado en Conkal</span>
+        <div class="slider-controls">
+          <button type="button" class="slider-btn" onclick="moverSlider(-1)" title="Anterior">‹</button>
+          <button type="button" class="slider-btn" onclick="moverSlider(1)" title="Siguiente">›</button>
+        </div>
+      </div>
+      <div class="slider-content" id="sliderContenido"></div>
+    </section>
+
+    <!-- PANEL ADMIN -->
+    <section id="adminPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <h2>📊 Panel de Administración</h2>
+        <button type="button" class="btn-outline" style="color:var(--text); border-color:var(--border);" onclick="cerrarAdmin()">Cerrar Panel</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><h4>Total Negocios</h4><div class="num" id="statTotal">0</div></div>
+        <div class="stat-card"><h4>Activos</h4><div class="num" id="statActivos" style="color:var(--wa)">0</div></div>
+        <div class="stat-card"><h4>Por Aprobar</h4><div class="num" id="statPendientes" style="color:var(--gold)">0</div></div>
+        <div class="stat-card"><h4>Clics a WhatsApp</h4><div class="num" id="statClicks" style="color:var(--accent)">0</div></div>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Negocio</th>
+              <th>Categoría</th>
+              <th>WhatsApp</th>
+              <th>Estatus</th>
+              <th>Clics</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tablaAdmin"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="categories" id="barCategorias"></div>
+    <div id="contenedorDirectorio">
+      <div class="loader">Cargando directorio de Conkal...</div>
+    </div>
+  </main>
+
+  <footer>
+    <strong>En Conkal</strong> • Impulsamos el comercio, talento y los oficios locales
+  </footer>
+
+  <!-- MODAL DETALLE + CARRITO + RESEÑAS -->
+  <div class="modal-bg" id="modalDetalle" onclick="if(event.target===this) cerrarModal('modalDetalle')">
+    <div class="modal">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:0.9rem;">
+          <div id="detLogoCont"></div>
+          <div>
+            <span class="badge" id="detCategoria"></span>
+            <h2 id="detNombre" style="margin-top:0.35rem; font-size:1.4rem; color:var(--text);"></h2>
+            <div id="detRatingResumen" style="margin-top:0.2rem;"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-close" onclick="cerrarModal('modalDetalle')">&times;</button>
+      </div>
+
+      <p id="detDescripcion" class="detalle-desc"></p>
+      <div class="tags" id="detExtras" style="margin-top:0.85rem;"></div>
+
+      <div class="meta" style="margin-top:0.75rem; font-size:0.9rem;">
+        <span id="detUbicacion" style="color:var(--primary); font-weight:600;"></span>
+        <span id="detHorario"></span>
+      </div>
+
+      <div class="detalle-links" id="detLinks"></div>
+
+      <div class="section-divider" id="detCatalogoBox">
+        <h3 style="font-size:1.05rem; margin-bottom:0.75rem;">🛍️ Productos y Servicios (Arma tu pedido)</h3>
+        <div id="detListaProductos"></div>
+
+        <div class="carrito-resumen" id="carritoBox" style="display:none;">
+          <div class="carrito-total">
+            <span>Total estimado:</span>
+            <span id="carritoTotalMonto">$0.00</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0.65rem;">
+            <input type="text" id="notaCliente" placeholder="Tu nombre / Dirección o nota (ej. Pago en efectivo)">
+          </div>
+          <button type="button" class="btn-wa-full" onclick="enviarPedidoWhatsApp()">
+            💬 Enviar pedido por WhatsApp
+          </button>
+        </div>
+      </div>
+
+      <div class="section-divider">
+        <h3 style="font-size:1.05rem; margin-bottom:0.75rem;">⭐ Opiniones y Reseñas</h3>
+        <div id="detListaResenas"></div>
+
+        <form class="review-form" onsubmit="enviarResena(event)">
+          <h4 style="font-size:0.92rem; margin-bottom:0.6rem;">Deja tu reseña sobre este negocio</h4>
+          <div style="display:flex; gap:0.5rem; margin-bottom:0.55rem;">
+            <input type="text" id="resenaAutor" required placeholder="Tu nombre" style="flex:2; padding:0.55rem; border:1px solid var(--border); border-radius:8px;">
+            <select id="resenaEstrellas" style="flex:1; padding:0.55rem; border:1px solid var(--border); border-radius:8px;">
+              <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+              <option value="4">⭐⭐⭐⭐ (4)</option>
+              <option value="3">⭐⭐⭐ (3)</option>
+              <option value="2">⭐⭐ (2)</option>
+              <option value="1">⭐ (1)</option>
+            </select>
+          </div>
+          <textarea id="resenaTexto" rows="2" required placeholder="¿Qué tal fue tu experiencia o servicio?" style="width:100%; padding:0.55rem; border:1px solid var(--border); border-radius:8px; margin-bottom:0.55rem;"></textarea>
+          <button type="submit" class="btn-primary" style="width:100%; padding:0.65rem;" id="btnEnviarResena">Publicar Reseña</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REGISTRO / EDICIÓN -->
+  <div class="modal-bg" id="modalForm" onclick="if(event.target===this) cerrarModal('modalForm')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitulo" style="font-size:1.25rem;">Registrar mi Negocio u Oficio</h3>
+        <button type="button" class="btn-close" onclick="cerrarModal('modalForm')">&times;</button>
+      </div>
+      <form id="formNegocio" onsubmit="enviarFormulario(event)">
+        <input type="hidden" id="editId">
+        <div class="form-group">
+          <label>Nombre del negocio o trabajador *</label>
+          <input type="text" id="nombre" required placeholder="Ej. Electricidad y Plomería Chan">
+        </div>
+        <div class="form-group">
+          <label>Logotipo o foto del negocio (Opcional)</label>
+          <input type="file" id="logoInput" accept="image/*" onchange="procesarLogo(event)">
+          <div class="logo-preview-box" id="logoPreviewBox" style="display:none;">
+            <img id="logoPreviewImg" src="" alt="Vista previa">
+            <button type="button" style="background:#fee2e2; color:var(--danger); padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="quitarLogo()">Quitar imagen</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Categoría *</label>
+          <select id="categoria" required></select>
+        </div>
+        <div class="form-group">
+          <label>Descripción de servicios o productos *</label>
+          <textarea id="descripcion" rows="2" required placeholder="Detalla qué trabajos realizas o qué vendes"></textarea>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp (10 dígitos) *</label>
+          <input type="tel" id="whatsapp" required pattern="[0-9]{10}" placeholder="Ej. 9991234567">
+        </div>
+        <div class="form-group">
+          <label>Ubicación del local o zona de cobertura *</label>
+          <input type="text" id="ubicacion" required placeholder="Ej. Calle 22 x 19 Centro, Conkal / Kantoyná / A domicilio">
+        </div>
+        <div class="form-group">
+          <label>Ubicación exacta GPS / Google Maps (Opcional)</label>
+          <div class="gps-row">
+            <input type="url" id="maps" placeholder="Presiona el botón GPS o pega tu enlace">
+            <button type="button" class="btn-gps" id="btnGPS" onclick="obtenerUbicacionGPS()">📍 Usar mi GPS</button>
+          </div>
+        </div>
+               <div class="form-group">
+          <label>Enlace de tu página o perfil de Facebook (Opcional)</label>
+          <input type="url" id="facebook" placeholder="Pega aquí el enlace (ej. https://facebook.com)">
+          <details style="margin-top:0.4rem; background:#f8faf9; border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.75rem; font-size:0.82rem; color:#374151;">
+            <summary style="cursor:pointer; font-weight:600; color:var(--primary);">❓ ¿No sabes cómo sacar tu enlace? Toca aquí para ver los 3 pasos</summary>
+            <ol style="margin-top:0.45rem; padding-left:1.2rem; line-height:1.5; color:var(--muted);">
+              <li>Abre la app de <strong>Facebook</strong> y entra a tu página o perfil.</li>
+              <li>Toca el botón de los <strong>tres puntitos (•••)</strong> junto a "Editar" o "Mensaje".</li>
+              <li>Baja hasta el final, toca <strong>"Copiar enlace"</strong> y pégalo aquí arriba.</li>
+            </ol>
+          </details>
+        </div>
+
+        <div class="form-group">
+          <label>Horario de atención</label>
+          <input type="text" id="horario" placeholder="Ej. Lun a Sáb 8:00 AM - 7:00 PM">
+        </div>
+        <div class="form-group">
+          <label>Facilidades</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="extras" value="🛵 Servicio a domicilio"> A domicilio</label>
+            <label><input type="checkbox" name="extras" value="💳 Acepta transferencia"> Transferencia</label>
+            <label><input type="checkbox" name="extras" value="🚨 Atención urgencias"> Urgencias</label>
+          </div>
+        </div>
+
+        <div class="form-group" id="grupoEstatus" style="display:none;">
+          <label>Estatus (Solo Admin)</label>
+          <select id="estatus">
+            <option value="Activo">Activo (Visible)</option>
+            <option value="Pendiente">Pendiente (Oculto)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:0.85rem; font-size:0.95rem;" id="btnGuardar">Enviar Registro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN + AVISO WHATSAPP AL ADMIN -->
+  <div class="modal-bg" id="modalAvisoAdmin" onclick="if(event.target===this) cerrarModal('modalAvisoAdmin')">
+    <div class="modal" style="max-width:440px;">
+      <div class="confirm-box">
+        <div class="confirm-icon">✅</div>
+        <h3 style="font-size:1.3rem; margin-bottom:0.5rem;">¡Registro Enviado!</h3>
+        <p style="color:var(--muted); font-size:0.92rem; margin-bottom:1.25rem;">
+          Tu negocio ya quedó guardado en revisión. Presiona el botón de abajo para avisar al administrador por WhatsApp y activarlo más rápido:
+        </p>
+        <a id="btnNotificarAdminWA" href="#" target="_blank" rel="noopener" class="btn-wa-full" style="text-decoration:none; margin-bottom:0.65rem;" onclick="cerrarModal('modalAvisoAdmin')">
+          📲 Avisar al Administrador por WhatsApp
+        </a>
+        <button type="button" style="background:transparent; color:var(--muted); font-size:0.85rem; padding:0.4rem;" onclick="cerrarModal('modalAvisoAdmin')">
+          Cerrar ventana
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conkal Conecta | Impulsa tu Negocio u Oficio Local</title>
+    <meta name="description" content="Encuentra comercios, emprendedores, comida y oficios de confianza en Conkal, Yucatán. Contáctalos directo por WhatsApp.">
+  <meta property="og:title" content="En Conkal | Comercios, Oficios y Servicios Locales">
+  <meta property="og:description" content="Descubre negocios y técnicos de confianza cerca de ti en Conkal, consulta reseñas y contáctalos directo por WhatsApp.">
+  <meta property="og:image" content="https://github.io">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <style>
+    .landing-hero {
+      background: radial-gradient(circle at top right, #065f46 0%, #064e3b 55%, #022c22 100%);
+      color: white;
+      padding: 4.5rem 1.2rem 5rem;
+      text-align: center;
+    }
+    .landing-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      max-width: 760px;
+      margin: 0 auto 1rem;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+    .landing-hero p {
+      color: #d1fae5;
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      font-size: 1.08rem;
+    }
+    .hero-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .btn-cta-main {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      text-decoration: none;
+      padding: 0.95rem 1.8rem;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 10px 25px rgba(5, 150, 105, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-cta-main:hover { transform: translateY(-2px); }
+    .btn-cta-sec {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      text-decoration: none;
+      padding: 0.95rem 1.6rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-cta-sec:hover { background: rgba(255,255,255,0.2); }
+
+    .landing-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.2rem;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .section-header h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    .section-header p {
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.4rem;
+    }
+    .benefit-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .benefit-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .benefit-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+    .benefit-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .steps-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 2.5rem 1.8rem;
+      margin-top: 2rem;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: white;
+      border-radius: 24px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .cta-banner h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+    .cta-banner p {
+      color: #d1fae5;
+      max-width: 540px;
+      margin: 0 auto 1.6rem;
+    }
+
+    @media (max-width: 680px) {
+      .landing-hero { padding: 3rem 1rem 3.5rem; }
+      .landing-hero h1 { font-size: 1.85rem; }
+      .hero-cta-group { flex-direction: column; }
+      .btn-cta-main, .btn-cta-sec { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+
+  <header class="landing-hero">
+    <div class="hero-split">
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Logo En Conkal" class="hero-logo-img">
+      </div>
+      <div class="hero-text-wrap">
+        <div class="hero-pill">🌿 Comunidad Comercial y de Oficios • Conkal, Yucatán</div>
+        <div class="hero-brand-title">En <span>Conkal</span></div>
+        <h1>Haz que tus vecinos encuentren tu negocio o servicio</h1>
+        <p>Registra gratis tu comercio, emprendimiento u oficio local. Recibe clientes directo en tu WhatsApp, muestra tu ubicación GPS y comparte tu perfil.</p>
+        <div class="hero-cta-group">
+          <a href="directorio.html?registro=1" class="btn-cta-main">🚀 Registrar mi Negocio Gratis</a>
+          <a href="directorio.html" class="btn-cta-sec">👀 Ver Negocios Registrados</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="landing-section">
+    <div class="section-header">
+      <h2>¿Por qué unirte a Conkal Conecta?</h2>
+      <p>Herramientas pensadas para que los vecinos de Conkal y sus comisarías te contacten sin intermediarios ni comisiones.</p>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">💬</div>
+        <h3>Contacto directo a tu WhatsApp</h3>
+        <p>Los vecinos de Conkal te escriben con un solo clic para pedir informes o cotizaciones, sin intermediarios.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">📍</div>
+        <h3>Ubicación GPS exacta</h3>
+        <p>Con un botón desde tu celular guardas tu ubicación en Google Maps para que lleguen fácil a tu local.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🔗</div>
+        <h3>Enlace propio para compartir</h3>
+        <p>Obtén un enlace único de tu perfil para compartirlo en grupos de Facebook y estados de WhatsApp.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⭐</div>
+        <h3>Reseñas de clientes locales</h3>
+        <p>Construye confianza con las calificaciones y opiniones reales de vecinos de la comunidad.</p>
+      </div>
+    </div>
+
+    <div class="steps-box">
+      <div class="section-header" style="margin-bottom:1rem;">
+        <h2>Regístrate en 3 pasos sencillos</h2>
+        <p>No necesitas conocimientos técnicos y toma menos de 2 minutos.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <h3>Llena tus datos básicos</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Escribe el nombre de tu negocio u oficio, tu categoría, horario y tu número de WhatsApp.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <h3>Agrega tu logo y ubicación GPS</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Sube la imagen de tu negocio, marca tu ubicación en el mapa y elige tus facilidades (domicilio, urgencias, etc.).</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <h3>Activa y comparte</h3>
+          <p style="font-size:0.9rem; color:var(--muted);">Avísanos por WhatsApp al terminar tu registro para aprobar tu perfil y empezar a recibir clientes.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="cta-banner">
+      <h2>¿Listo para dar a conocer tu trabajo en Conkal?</h2>
+      <p>Únete hoy a la red de comercios, emprendedores y técnicos locales.</p>
+      <a href="directorio.html?registro=1" class="btn-cta-main" style="background:white; color:var(--primary);">
+        📝 Ir al Formulario de Registro
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>En Conkal</strong> • Impulsamos el comercio, talento y los oficios locales • Desarrollado por PechSoft
+  </footer>
+
+</body>
+</html>
